@@ -23,7 +23,7 @@ header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}mai
 #balls span{flex:1;max-width:92px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,46px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
 </style>
 <header><div class="w"><h1>Mis décimos de Navidad</h1><div>Sorteo del 22 de diciembre de 2026</div>
-<div id="balls" role="img" aria-label="Gordo pendiente"></div><strong id="estado">Cargando resultados…</strong><div id="rev"></div></div></header>
+<div id="balls" role="img" aria-label="Gordo pendiente"></div><strong id="estado">Cargando resultados…</strong><div id="rev"></div><button id="nueva" type="button" hidden style="margin-top:14px;background:var(--win);color:#24090f">Hay una versión nueva. Actualizar</button></div></header>
 <style>
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form.solo .comp,[hidden]{display:none!important}form .full{grid-column:1/-1}
 .t{background:var(--soft);border-radius:10px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
@@ -60,7 +60,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}textarea
 <section class="w"><h2>Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo.</p></section></main>
+<p class="mut">Versión 5. El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo.</p></section></main>
 <script>
 /*CALC*/
 const uno=(n,d)=>String((+n+d+100000)%100000).padStart(5,'0');
@@ -146,7 +146,10 @@ $('cbtn').onclick=()=>{let a;try{a=limpio(JSON.parse($('ctxt').value))}catch{a=[
   const old=T,ids=new Set(a.map(t=>t.id));T=[...T.filter(t=>!ids.has(t.id)),...a];
   if(!local()){T=old;return $('cmsg').textContent='No se ha podido guardar.'}
   $('ctxt').value='';$('cmsg').textContent='Recuperados: '+a.length+'.';pinta()};
-async function resultados(){
+const VERSION=5;let ultima=VERSION;
+async function version(){try{const q=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(q.ok){ultima=(await q.json()).version;$('nueva').hidden=!(ultima>VERSION)}}catch{}}
+$('nueva').onclick=()=>location.replace('./?v='+ultima+'-'+Date.now());
+async function resultados(){version();
   try{
     const q=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
     const d=await q.json(),l=a=>(Array.isArray(a)?a:[]).filter(ok),u=x=>ok(x)?x:'';
