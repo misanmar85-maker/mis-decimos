@@ -32,7 +32,8 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form
 </style>
 <main><section class="w"><h2>Mis números</h2>
 <form id="f" novalidate>
-<label class="full">Número<input id="num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 cifras"></label>
+<label>Número<input id="num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 cifras"></label>
+<label>Sorteo<select id="sor"><option value="navidad">Navidad, 22 dic</option><option value="nino">El Niño, 6 ene</option></select></label>
 <label>Euros en total<input id="eur" inputmode="decimal" value="20" autocomplete="off"></label>
 <label>¿Cómo lo juegas?<select id="tipo"><option value="1">Entero, 100 % mío</option><option value="2">Compartido</option></select></label>
 <div class="comp par"><label>Mi parte<input id="pct" inputmode="decimal" value="50" autocomplete="off"></label><label>En<select id="uni"><option value="p">%</option><option value="e">€</option></select></label></div>
@@ -92,20 +93,20 @@ function pinta(){
   $('estado').textContent=!cargado?'Cargando resultados…':todo?'Resultados completos, pedrea incluida':grandes?'Están los 13 premios principales. Falta la pedrea':m.length?'Resultados parciales: '+m.length+' de 13 premios principales':'Aún no hay resultados cargados';
   $('rev').textContent=R.revisado?'Última revisión: '+new Date(R.revisado).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
   let tb=0,tn=0;
-  $('lista').replaceChildren(...T.map(t=>{
-    const p=premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));tb+=p.bruto*k;tn+=p.neto*k;
+  $('lista').replaceChildren(...[...T].sort((a,b)=>(a.s==='nino')-(b.s==='nino')).map(t=>{
+    const nino=t.s==='nino',p=nino?{o:[],bruto:0,neto:0}:premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));tb+=p.bruto*k;tn+=p.neto*k;
     const b=el('button','','Quitar');b.type='button';b.setAttribute('aria-label','Quitar '+t.n);b.onclick=()=>quita(t);
     const ed=el('button','','Editar'),bs=el('div','b');ed.type='button';ed.setAttribute('aria-label','Editar '+t.n);ed.onclick=()=>edita(t);bs.append(ed,b);
     c.append(el('div','n',t.n),bs,el('div','d mut',q<100?'Compartido: llevas el '+q.toLocaleString('es-ES',{maximumFractionDigits:2})+' % ('+eur(mio)+' de '+eur(t.e)+')':eur(t.e)+', 100 % tuyo'));
-    [['Con: ',q<100&&t.con],['Me lo vendió: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
-    const s=p.bruto?(q<100?'Premiado, tu parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
+    [['Sorteo: ',nino&&'El Niño, 6 de enero de 2027'],['Con: ',q<100&&t.con],['Me lo vendió: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
+    const s=nino?'Pendiente del sorteo de El Niño':p.bruto?(q<100?'Premiado, tu parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
     c.append(el('strong','d',s));
     p.o.forEach(x=>c.append(el('div','d',x[0]+': '+eur(x[1]*k))));
     if(p.bruto&&q<100)c.append(el('div','d','Premio total a repartir: '+eur(p.bruto*t.e/20)));
     if(p.bruto&&!todo)c.append(el('div','d','Puede subir: faltan resultados.'));
     return c}));
   if(!T.length)$('lista').append(el('p','','Todavía no has guardado ningún número.'));
-  $('total').textContent=tb?'Total para ti: '+eur(tb)+(tn<tb?' ('+eur(tn)+' netos)':''):'';
+  $('total').textContent=tb?'Total para ti (Navidad): '+eur(tb)+(tn<tb?' ('+eur(tn)+' netos)':''):'';
   $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join('  ')],['Quintos',(R.quintos||[]).join('  ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
   const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';
   f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
@@ -114,8 +115,8 @@ const local=()=>{try{localStorage.setItem(LS,JSON.stringify(T));return true}catc
 async function quita(t){try{if(edit===t.id){limpia();$('msg').textContent=''}const a=T;T=T.filter(x=>x.id!==t.id);if(!local()){T=a;throw 0}pinta()}catch{$('msg').textContent='No se ha podido quitar. Inténtalo otra vez.'}}
 let edit=null,uni='p';
 const modo=()=>{$('f').classList.toggle('solo',$('tipo').value==='1');$('ok').textContent=edit?'Guardar cambios':'Guardar número';$('cancela').hidden=!edit};
-const limpia=()=>{edit=null;['num','con','vend','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
-function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
+const limpia=()=>{edit=null;['num','con','vend','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('sor').value='navidad';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
+function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('sor').value=t.s==='nino'?'nino':'navidad';$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
 $('tipo').onchange=modo;
 $('uni').onchange=()=>{const x=$('uni').value,num=i=>+$(i).value.replace(',','.'),e=num('eur'),v=num('pct');if(x!==uni&&e>0&&v>0)$('pct').value=String(+(x==='e'?e*v/100:v/e*100).toFixed(2)).replace('.',',');uni=x};$('cancela').onclick=()=>{limpia();$('msg').textContent=''};modo();
 $('f').onsubmit=async ev=>{ev.preventDefault();
@@ -123,7 +124,7 @@ $('f').onsubmit=async ev=>{ev.preventDefault();
   if(!ok(n))return $('msg').textContent='El número debe tener 5 cifras, con los ceros de delante.';
   if(!(e>0&&e<=100000))return $('msg').textContent='Escribe los euros jugados, por ejemplo 20.';
   if(comp&&!(pct>0&&pct<100))return $('msg').textContent=imp!=null?'Tu parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Tu parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.';
-  const v={n,e,pct,imp,con,vend,nota},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
+  const v={n,e,pct,imp,con,vend,nota,s:$('sor').value},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
   try{const a=T.slice(),i=T.findIndex(x=>x.id===t.id);i<0?T.push(t):T[i]=t;if(!local()){T=a;throw 0}pinta();
     $('msg').textContent=n+' guardado'+'.';limpia();$('num').focus()
   }catch{$('msg').textContent='No se ha podido guardar. Inténtalo otra vez.'}};
@@ -133,7 +134,7 @@ $('pbtn').onclick=async()=>{
   try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
 const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const valido=t=>t&&ok(t.n)&&t.e>0&&typeof t.id==='string'&&(t.pct==null||(t.pct>0&&t.pct<=100))&&(t.imp==null||(t.imp>0&&t.imp<t.e));
-const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,nota})=>({id,n,e,pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),nota:String(nota||'')}));
+const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,nota,s})=>({id,n,e,s:s==='nino'?'nino':'navidad',pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),nota:String(nota||'')}));
 const ped=x=>{const a=[...new Set(String(x||'').split(',').filter(ok))];return a.length===1794?new Set(a):null};
 $('copia').onclick=async()=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);$('cmsg').textContent='Copiado: '+T.length+(T.length===1?' número.':' números.')+' Pégalo en Notas.'}catch{$('ctxt').value=x;$('ctxt').closest('details').open=true;$('cmsg').textContent='Cópialo a mano desde el recuadro.'}};
 $('cbtn').onclick=()=>{let a;try{a=limpio(JSON.parse($('ctxt').value))}catch{a=[]}
