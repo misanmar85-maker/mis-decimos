@@ -15,7 +15,7 @@ h1,h2,.n,.big{font-family:Bitter,Georgia,serif;line-height:1.1;font-weight:700}h
 input,select,textarea,button{font:inherit;min-height:46px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
 button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 label{font-size:14px;font-weight:600;display:block}a{color:inherit}summary{cursor:pointer}
-header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}header .w{padding-block:14px}h1{font-size:25px;margin:0 0 3px}
+.est{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}#act{width:auto;background:#fff;color:#8d0f26;font-size:14px;min-height:44px;padding:6px 12px}#act:disabled{opacity:.7}header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}header .w{padding-block:14px}h1{font-size:25px;margin:0 0 3px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--lin);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:none;color:var(--mut);padding:4px 2px;font-size:15px;min-height:52px}nav button[aria-selected=true]{background:var(--red);color:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:3px 16px}.chips button{flex:none;width:auto;background:var(--soft);color:var(--ink);border-radius:23px;padding:6px 16px}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
@@ -29,7 +29,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}form
 details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-height:110px;margin:6px 0 10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="w"><h1>Mis décimos de Navidad</h1><div id="estado">Cargando resultados…</div>
+<header><div class="w"><h1>Mis décimos de Navidad</h1><div class="est"><div><div id="estado">Cargando resultados…</div><div id="cons" style="font-size:13px"></div></div><button id="act" type="button">Buscar resultados</button></div>
 <button id="nueva" type="button" hidden style="margin-top:12px;background:var(--win);color:#24090f">Hay una versión nueva. Actualizar</button></div></header>
 <main>
 <section class="w" id="p-numeros"><div class="chips" id="chips" role="group" aria-label="Filtrar por quien paga"></div><div class="ord"><p id="cab" class="mut"></p><label>Ordenar por<select id="ord"><option value="n">Número</option><option value="p">Premio</option><option value="e">Importe jugado</option><option value="q">Persona</option></select></label></div><div id="lista"></div></section>
@@ -60,7 +60,7 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 8.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 9.</p></section>
 </main>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="totales">Totales</button><button role="tab" data-p="anadir">Añadir</button><button role="tab" data-p="sorteo">Sorteo</button></nav>
 <script>
@@ -87,7 +87,7 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=8;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=9;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
 const enteros=t=>{const d=t.e/20;return Math.abs(d-Math.round(d))<1e-9?Math.round(d):0},nd=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2});
@@ -170,8 +170,9 @@ async function resultados(){version();
   try{const q=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
     const d=await q.json(),l=a=>(Array.isArray(a)?a:[]).filter(ok),u=x=>ok(x)?x:'';
     R={gordo:u(d.gordo),segundo:u(d.segundo),tercero:u(d.tercero),cuartos:l(d.cuartos),quintos:l(d.quintos),revisado:d.revisado,fuentes:Array.isArray(d.fuentes)?d.fuentes:[]};
-    P=ped(d.pedrea)||ped(lee(LP));cargado=true;pinta();
+    P=ped(d.pedrea)||ped(lee(LP));cargado=true;pinta();$('cons').textContent='Consultado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   }catch{$('estado').textContent=cargado?'Sin conexión: puede que estos resultados no sean los últimos':'No se han podido cargar los resultados. Revisa la conexión.'}}
+$('act').onclick=async()=>{$('act').disabled=true;$('act').textContent='Buscando…';await resultados();$('act').disabled=false;$('act').textContent='Buscar resultados'};
 try{T=limpio(JSON.parse(lee(LS)))}catch{}
 $('inst').hidden=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 const o=lee(LS+'-orden');if(['n','p','e','q'].includes(o))$('ord').value=o;$('ord').onchange=()=>{try{localStorage.setItem(LS+'-orden',$('ord').value)}catch{}pinta()};
