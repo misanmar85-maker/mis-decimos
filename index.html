@@ -54,15 +54,15 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <h2 style="margin-top:26px">Copia de seguridad</h2><p>Todo se guarda solo en este dispositivo. Copia el texto y guárdalo en Notas para no perderlo.</p>
 <button id="copia" type="button">Copiar mis números</button><div id="cmsg2" role="status"></div></section>
 <section class="w" id="p-sorteo" hidden><h2>Sorteo del 22 de diciembre de 2026</h2>
-<div id="balls" role="img" aria-label="Gordo pendiente"></div><p id="rev" class="mut"></p><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
+<div id="balls" role="img" aria-label="Gordo pendiente"></div><div id="gana"></div><p id="rev" class="mut"></p><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
 <details class="x"><summary>Añadir la pedrea a mano</summary><p>Pega solo la lista de números de la pedrea. Tienen que salir 1.794 números distintos; si no, no se guarda.</p>
 <label>Lista de la pedrea<textarea id="ptxt"></textarea></label><button id="pbtn" type="button">Guardar pedrea</button><div id="pmsg" role="status"></div></details>
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 9.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 10.</p></section>
 </main>
-<nav role="tablist" aria-label="Secciones"><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="totales">Totales</button><button role="tab" data-p="anadir">Añadir</button><button role="tab" data-p="sorteo">Sorteo</button></nav>
+<nav role="tablist" aria-label="Secciones"><button role="tab" data-p="sorteo">Sorteo</button><button role="tab" data-p="totales">Totales</button><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="anadir">Añadir</button></nav>
 <script>
 /*CALC*/
 const uno=(n,d)=>String((+n+d+100000)%100000).padStart(5,'0');
@@ -87,7 +87,7 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=9;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=10;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
 const enteros=t=>{const d=t.e/20;return Math.abs(d-Math.round(d))<1e-9?Math.round(d):0},nd=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2});
@@ -111,7 +111,10 @@ function pinta(){
   $('cab').textContent=T.length?nums(v[4])+' · '+eur(v[1])+' jugados · '+eur(v[0])+' pagados'+(v[2]?' · '+eur(v[2])+' en premios':''):'';
   $('lista').replaceChildren(...V.map(({t,p,k})=>{
     const d=el('details','t'+(p.bruto?' win':'')),s=el('summary'),r=el('div','tri'),comp=(t.pct??100)<100;
-    r.append(...tres(parte(t),pago(t),p.bruto*k,0));s.append(el('div','n',t.n),el('div','q',[tipo(t),t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);
+    r.append(dato('Se juega',eur(parte(t))),dato('Pagado',eur(pago(t))));
+    const r2=el('div','tri pr2'),e0=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+    if(p.bruto){r2.append(dato(comp?'Premio, vuestra parte':'Premio',eur(p.bruto*k),'pr'));if(comp)r2.append(dato('Premio total',eur(p.bruto*t.e/20)))}
+    else if(!R.gordo){r2.append(dato(comp?'Con el Gordo, vuestra parte':'Con el Gordo',e0(400000*k)));if(comp)r2.append(dato('Con el Gordo, total',e0(400000*t.e/20)))}s.append(el('div','n',t.n),el('div','q',[tipo(t),t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);if(comp&&r2.children.length)s.append(r2);else r.append(...r2.children);
     const c=el('div','det');
     c.append(el('strong','',p.bruto?(comp?'Premiado, vuestra parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo'));
     p.o.forEach(x=>c.append(el('div','',x[0]+': '+eur(x[1]*k))));
@@ -125,6 +128,7 @@ function pinta(){
     d.open=abiertos.has(t.id);d.ontoggle=()=>d.open?abiertos.add(t.id):abiertos.delete(t.id);return d}));
   if(!T.length){const b=el('button','','Añadir números');b.type='button';b.onclick=()=>ir('anadir');$('lista').append(el('p','','Todavía no hay números. Añádelos uno a uno o pega una lista.'),b)}
   const g=sum(X),n=[];
+  $('gana').replaceChildren();if(T.length&&m.length){const w=X.filter(x=>x.p.bruto).length,b=el('div','per todo');b.append(el('div','c',w?'Habéis ganado '+eur(g[2]):todo?'No hay premio con los datos cargados':'Por ahora no hay premio'),el('div','mut',w?nums(w)+(w===1?' premiado':' premiados')+(g[2]-g[3]>.004?' · '+eur(g[3])+' netos':'')+(todo?'':' · faltan resultados'):todo?'Compruébalo en la lista oficial.':'Faltan resultados.'));$('gana').append(b)}
   const bloque=(tit,a,c)=>{const y=sum(a);const d=el('div',c),h=el('div','c'),f=el('div','tri');h.append(el('span','',tit),el('span','mut',nums(y[4])));f.append(...tres(y[1],y[0],y[2],y[3]));if(!y[2])f.append(dato('Premio',todo?'Sin premio':m.length?'Por ahora, no':'Pendiente'));d.append(h,el('div','mut',cuenta(a)),f);return d};
   if(T.length)n.push(bloque('Total',X,'per todo'),el('h2','','Por pagador'),...K.map(k=>bloque(k,X.filter(x=>quien(x.t)===k),'per')),el('p','mut','Los décimos compartidos cuentan como décimos enteros. Cada premio se suma a quien pagó el número y cuenta solo vuestra parte.'));
   else n.push(el('p','','Aquí verás lo invertido por cada persona cuando añadas números.'));
@@ -176,7 +180,7 @@ $('act').onclick=async()=>{$('act').disabled=true;$('act').textContent='Buscando
 try{T=limpio(JSON.parse(lee(LS)))}catch{}
 $('inst').hidden=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 const o=lee(LS+'-orden');if(['n','p','e','q'].includes(o))$('ord').value=o;$('ord').onchange=()=>{try{localStorage.setItem(LS+'-orden',$('ord').value)}catch{}pinta()};
-ir('numeros');pinta();resultados();setInterval(resultados,300000);
+ir('sorteo');pinta();resultados();setInterval(resultados,300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resultados()});
 }
 </script></body></html>
