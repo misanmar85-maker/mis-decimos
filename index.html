@@ -34,16 +34,18 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form
 <form id="f" novalidate>
 <label class="full">Número<input id="num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 cifras"></label>
 <label>Euros en total<input id="eur" inputmode="decimal" value="20" autocomplete="off"></label>
-<label>¿Cómo lo juegas?<select id="tipo"><option value="1">Entero, 100 % mío</option><option value="2">Compartido</option></select></label>
-<div class="comp par"><label>Mi parte<input id="pct" inputmode="decimal" value="50" autocomplete="off"></label><label>En<select id="uni"><option value="p">%</option><option value="e">€</option></select></label></div>
+<label>¿Se comparte?<select id="tipo"><option value="1">Sin compartir</option><option value="2">Compartido</option></select></label>
+<div class="comp par"><label>Nuestra parte<input id="pct" inputmode="decimal" value="50" autocomplete="off"></label><label>En<select id="uni"><option value="p">%</option><option value="e">€</option></select></label></div>
 <label class="comp">Comparto con<input id="con" maxlength="80" autocomplete="off" placeholder="Nombres"></label>
-<label>Me lo vendió<input id="vend" maxlength="60" autocomplete="off" placeholder="Persona o administración"></label>
-<label>Nota (opcional)<input id="nota" maxlength="80" autocomplete="off"></label>
+<label>Pagado por<input id="pag" list="pagl" maxlength="40" autocomplete="off" placeholder="Quién lo paga"><datalist id="pagl"></datalist></label>
+<label>Lugar o vendedor<input id="vend" maxlength="60" autocomplete="off" placeholder="Dónde o quién"></label>
+<label class="full">Nota (opcional)<input id="nota" maxlength="80" autocomplete="off"></label>
 <button class="full" id="ok">Guardar número</button><button class="full" id="cancela" type="button" hidden>Cancelar edición</button><div id="msg" class="full" role="status"></div></form>
 <p id="inst" class="mut" hidden>Antes de meter tus números, añade la app a la pantalla de inicio: en Safari, Compartir y «Añadir a pantalla de inicio». Los que guardes aquí, en Safari, no pasan al icono.</p>
-<div id="lista"></div><div id="total"></div>
-<p class="mut">Un décimo son 20 €. Si lo compartes, pon el total del décimo y tu parte, en % o en euros. En una participación, pon solo lo que juega; el recargo o donativo no cuenta.</p></section>
+<div id="resumen"></div><div id="lista"></div>
+<p class="mut">Un décimo son 20 €. Si lo compartes, pon el total del décimo y vuestra parte, en % o en euros. En el resumen, cada premio se asigna a quien pagó. En una participación, pon solo lo que juega; el recargo o donativo no cuenta.</p></section>
 <style>
+#resumen table{width:100%;border-collapse:collapse;margin:0 0 18px}#resumen th,#resumen td{padding:9px 4px;border-bottom:1px solid var(--mut);text-align:right;vertical-align:top}#resumen th:first-child,#resumen td:first-child{text-align:left}#resumen tr:last-child td{font-weight:700;border:0}
 #res div{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--soft)}#res b{font:700 19px Bitter,serif}
 summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}textarea{min-height:110px;margin:6px 0 10px}
 </style>
@@ -91,21 +93,24 @@ function pinta(){
   $('balls').setAttribute('aria-label',R.gordo?'El Gordo: '+R.gordo:'Gordo pendiente');
   $('estado').textContent=!cargado?'Cargando resultados…':todo?'Resultados completos, pedrea incluida':grandes?'Están los 13 premios principales. Falta la pedrea':m.length?'Resultados parciales: '+m.length+' de 13 premios principales':'Aún no hay resultados cargados';
   $('rev').textContent=R.revisado?'Última revisión: '+new Date(R.revisado).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
-  let tb=0,tn=0;
+  const G=Object.create(null);
   $('lista').replaceChildren(...T.map(t=>{
-    const p=premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));tb+=p.bruto*k;tn+=p.neto*k;
+    const p=premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));const g=G[t.pag||'Sin indicar']??=[0,0,0];[mio,p.bruto*k,p.neto*k].forEach((x,i)=>g[i]+=x);
     const b=el('button','','Quitar');b.type='button';b.setAttribute('aria-label','Quitar '+t.n);b.onclick=()=>quita(t);
     const ed=el('button','','Editar'),bs=el('div','b');ed.type='button';ed.setAttribute('aria-label','Editar '+t.n);ed.onclick=()=>edita(t);bs.append(ed,b);
-    c.append(el('div','n',t.n),bs,el('div','d mut',q<100?'Compartido: llevas el '+q.toLocaleString('es-ES',{maximumFractionDigits:2})+' % ('+eur(mio)+' de '+eur(t.e)+')':eur(t.e)+', 100 % tuyo'));
-    [['Con: ',q<100&&t.con],['Me lo vendió: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
-    const s=p.bruto?(q<100?'Premiado, tu parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
+    c.append(el('div','n',t.n),bs,el('div','d mut',q<100?'Se juegan '+eur(t.e)+': vuestra parte, '+eur(mio)+'; '+(t.con||'la otra parte')+', '+eur(t.e-mio):eur(t.e)+' jugados, sin compartir'));
+    [['Pagado por: ',t.pag],['Compartido con: ',q<100&&t.con],['Lugar: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
+    const s=p.bruto?(q<100?'Premiado, vuestra parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
     c.append(el('strong','d',s));
     p.o.forEach(x=>c.append(el('div','d',x[0]+': '+eur(x[1]*k))));
     if(p.bruto&&q<100)c.append(el('div','d','Premio total a repartir: '+eur(p.bruto*t.e/20)));
     if(p.bruto&&!todo)c.append(el('div','d','Puede subir: faltan resultados.'));
     return c}));
   if(!T.length)$('lista').append(el('p','','Todavía no has guardado ningún número.'));
-  $('total').textContent=tb?'Total para ti: '+eur(tb)+(tn<tb?' ('+eur(tn)+' netos)':''):'';
+  const tab=el('table'),fila=(c,a)=>{const f=el('tr');a.forEach(x=>f.append(el(c,'',x)));return f},K=Object.keys(G).sort((a,b)=>a.localeCompare(b,'es')),pr=g=>g[1]?eur(g[1])+(g[1]-g[2]>.004?' ('+eur(g[2])+' netos)':''):'–';
+  tab.append(fila('th',['Pagado por','Juega','Premio']),...K.map(k=>fila('td',[k,eur(G[k][0]),pr(G[k])])),fila('td',['Total',...(g=>[eur(g[0]),pr(g)])(K.reduce((a,k)=>a.map((x,i)=>x+G[k][i]),[0,0,0]))]));
+  $('resumen').replaceChildren(...(T.length?[tab]:[]));
+  $('pagl').replaceChildren(...K.filter(k=>k!=='Sin indicar').map(k=>{const o=el('option');o.value=k;return o}));
   $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join('  ')],['Quintos',(R.quintos||[]).join('  ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
   const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';
   f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
@@ -114,16 +119,16 @@ const local=()=>{try{localStorage.setItem(LS,JSON.stringify(T));return true}catc
 async function quita(t){try{if(edit===t.id){limpia();$('msg').textContent=''}const a=T;T=T.filter(x=>x.id!==t.id);if(!local()){T=a;throw 0}pinta()}catch{$('msg').textContent='No se ha podido quitar. Inténtalo otra vez.'}}
 let edit=null,uni='p';
 const modo=()=>{$('f').classList.toggle('solo',$('tipo').value==='1');$('ok').textContent=edit?'Guardar cambios':'Guardar número';$('cancela').hidden=!edit};
-const limpia=()=>{edit=null;['num','con','vend','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
-function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
+const limpia=()=>{edit=null;['num','con','vend','pag','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
+function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('pag').value=t.pag||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
 $('tipo').onchange=modo;
 $('uni').onchange=()=>{const x=$('uni').value,num=i=>+$(i).value.replace(',','.'),e=num('eur'),v=num('pct');if(x!==uni&&e>0&&v>0)$('pct').value=String(+(x==='e'?e*v/100:v/e*100).toFixed(2)).replace('.',',');uni=x};$('cancela').onclick=()=>{limpia();$('msg').textContent=''};modo();
 $('f').onsubmit=async ev=>{ev.preventDefault();
-  const n=$('num').value.trim(),e=+$('eur').value.replace(',','.'),nota=$('nota').value.trim(),vend=$('vend').value.trim(),comp=$('tipo').value==='2',par=+$('pct').value.replace(/[%€]/g,'').trim().replace(',','.'),imp=comp&&$('uni').value==='e'?par:null,pct=!comp?100:imp!=null?imp/e*100:par,con=comp?$('con').value.trim():'';
+  const n=$('num').value.trim(),e=+$('eur').value.replace(',','.'),nota=$('nota').value.trim(),vend=$('vend').value.trim(),pag=$('pag').value.trim(),comp=$('tipo').value==='2',par=+$('pct').value.replace(/[%€]/g,'').trim().replace(',','.'),imp=comp&&$('uni').value==='e'?par:null,pct=!comp?100:imp!=null?imp/e*100:par,con=comp?$('con').value.trim():'';
   if(!ok(n))return $('msg').textContent='El número debe tener 5 cifras, con los ceros de delante.';
   if(!(e>0&&e<=100000))return $('msg').textContent='Escribe los euros jugados, por ejemplo 20.';
-  if(comp&&!(pct>0&&pct<100))return $('msg').textContent=imp!=null?'Tu parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Tu parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.';
-  const v={n,e,pct,imp,con,vend,nota},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
+  if(comp&&!(pct>0&&pct<100))return $('msg').textContent=imp!=null?'Vuestra parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Vuestra parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.';
+  const v={n,e,pct,imp,con,vend,pag,nota},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
   try{const a=T.slice(),i=T.findIndex(x=>x.id===t.id);i<0?T.push(t):T[i]=t;if(!local()){T=a;throw 0}pinta();
     $('msg').textContent=n+' guardado'+'.';limpia();$('num').focus()
   }catch{$('msg').textContent='No se ha podido guardar. Inténtalo otra vez.'}};
@@ -133,7 +138,7 @@ $('pbtn').onclick=async()=>{
   try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
 const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const valido=t=>t&&ok(t.n)&&t.e>0&&typeof t.id==='string'&&(t.pct==null||(t.pct>0&&t.pct<=100))&&(t.imp==null||(t.imp>0&&t.imp<t.e));
-const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,nota})=>({id,n,e,pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),nota:String(nota||'')}));
+const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,pag,nota})=>{const m=!pag&&/^Pagado por (.+)$/.exec(nota||'');if(m){pag=m[1];nota=''}return{id,n,e,pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),pag:String(pag||''),nota:String(nota||'')}});
 const ped=x=>{const a=[...new Set(String(x||'').split(',').filter(ok))];return a.length===1794?new Set(a):null};
 $('copia').onclick=async()=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);$('cmsg').textContent='Copiado: '+T.length+(T.length===1?' número.':' números.')+' Pégalo en Notas.'}catch{$('ctxt').value=x;$('ctxt').closest('details').open=true;$('cmsg').textContent='Cópialo a mano desde el recuadro.'}};
 $('cbtn').onclick=()=>{let a;try{a=limpio(JSON.parse($('ctxt').value))}catch{a=[]}
