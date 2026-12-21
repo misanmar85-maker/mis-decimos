@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a0e);--ink:light-dark(#24090f,#fbeeee);--red:light-dark(#b0132f,#7d0c21);--soft:light-dark(#fbe9e6,#34141b);--win:#ffd23f;--mut:light-dark(#6d4a50,#d3b1b6);--lin:light-dark(#ecd3d1,#4d232b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a0e);--ink:light-dark(#24090f,#fbeeee);--red:light-dark(#b0132f,#7d0c21);--soft:light-dark(#fbe9e6,#34141b);--win:#ffd23f;--ok:light-dark(#dcf3de,#15381f);--okf:light-dark(#1b7a3b,#237a40);--no:light-dark(#fbd5d2,#5c1c22);--noi:light-dark(#8f1220,#ffd9d6);--mut:light-dark(#6d4a50,#d3b1b6);--lin:light-dark(#ecd3d1,#4d232b)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,.n,.big{font-family:Bitter,Georgia,serif;line-height:1.1;font-weight:700}h2{font-size:22px;margin:0 0 12px}
@@ -20,9 +20,9 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 nav button{background:none;color:var(--mut);padding:4px 2px;font-size:15px;min-height:52px}nav button[aria-selected=true]{background:var(--red);color:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:3px 16px}.chips button{flex:none;width:auto;background:var(--soft);color:var(--ink);border-radius:23px;padding:6px 16px}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
 .t{border-bottom:1px solid var(--lin)}.t summary{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;padding:10px 6px;list-style:none;min-height:58px}.t summary::-webkit-details-marker{display:none}
-.t .n{font-size:22px}.t .q{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.tri{display:flex;flex-wrap:wrap;gap:4px 22px}.tri small{display:block;font-size:13px;color:var(--mut)}.tri b{font-weight:600;white-space:nowrap}.t .tri{grid-column:1/-1;margin-top:5px}.t.win small{color:#4d3510}.fila{display:grid;grid-template-columns:.8fr .8fr 1.4fr;gap:4px 10px}.fila.cuatro{grid-template-columns:.85fr .85fr 1.15fr 1.1fr;gap:4px 8px}.fila.cuatro b{font-size:14.5px}.fila .nop b{font-weight:400;color:var(--mut)}.t .lt{grid-column:1/-1;margin-top:4px}.fila:not(.cuatro) .pr b{font-size:19px}
-.t.win{background:var(--win);color:#24090f;border-radius:8px;border:0;margin-bottom:4px}.t.win .q{color:#4d3510}.det{padding:0 6px 12px}.b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-width:340px}.b .ancho{grid-column:1/-1}.b button+button{background:none;color:inherit;border:1px solid currentColor}
-.ord{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin-bottom:8px}.ord p{margin:0}.big{font-size:40px;margin:2px 0 4px}.per{padding:14px 0;border-top:1px solid var(--lin)}.per .c{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}.bal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bal small{display:block;color:var(--mut)}.bal b{font:700 25px Bitter,serif;overflow-wrap:anywhere}.sal{font-weight:600;font-size:18px;margin:10px 0 4px}.gan{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--win);color:#24090f;margin-bottom:6px;font-size:18px}.gan>b{flex:none;white-space:nowrap;font-family:Figtree,system-ui,sans-serif}.gan small{display:block;font-size:14px;font-weight:400}.sep{margin-top:26px}.per .tri{margin-top:8px}.per .tri b{font-size:18px}.per .pr b{background:var(--win);color:#24090f;border-radius:5px;padding:1px 6px;margin-left:-2px}.todo{background:var(--soft);border:0;border-radius:10px;padding:16px;margin-bottom:24px}.todo .tri b{font-size:21px}
+.t .n{font-size:22px}.t .q{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.tri{display:flex;flex-wrap:wrap;gap:4px 22px}.tri small{display:block;font-size:13px;color:var(--mut)}.tri b{font-weight:600;white-space:nowrap}.t .tri{grid-column:1/-1;margin-top:5px}.fila{display:grid;grid-template-columns:.8fr .8fr 1.4fr;gap:4px 10px}.fila.cuatro{grid-template-columns:.8fr .8fr 1.1fr 1.2fr;gap:4px 7px}.fila.cuatro b{font-size:14.5px}.pr b,.pend b,.nop b{display:inline-block;border-radius:6px;padding:1px 7px;margin-left:-3px}.pr b{background:var(--okf);color:#fff}.pend b{background:var(--win);color:#24090f}.nop b{background:var(--no);color:var(--noi)}.t .lt{grid-column:1/-1;margin-top:4px}.fila:not(.cuatro) .pr b{font-size:17px}
+.t.win{background:var(--ok);border-radius:8px;border:0;margin-bottom:4px}.det{padding:0 6px 12px}.b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-width:340px}.b .ancho{grid-column:1/-1}.b button+button{background:none;color:inherit;border:1px solid currentColor}
+.ord{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin-bottom:8px}.ord p{margin:0}.big{font-size:40px;margin:2px 0 4px}.per{padding:14px 0;border-top:1px solid var(--lin)}.per .c{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}.bal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bal small{display:block;color:var(--mut)}.bal b{font:700 25px Bitter,serif;overflow-wrap:anywhere}.sal{font-weight:600;font-size:18px;margin:10px 0 4px}.gan{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--ok);color:var(--ink);margin-bottom:6px;font-size:18px}.gan>b{flex:none;white-space:nowrap;font-family:Figtree,system-ui,sans-serif}.gan small{display:block;font-size:14px;font-weight:400}.sep{margin-top:26px}.per .tri{margin-top:8px}.per .tri b{font-size:18px}.todo{background:var(--soft);border:0;border-radius:10px;padding:16px;margin-bottom:24px}.todo .tri b{font-size:21px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}form .full{grid-column:1/-1}form.solo .comp{display:none!important}.par{display:grid;grid-template-columns:1fr 74px;gap:6px}
 #balls{display:flex;gap:8px;margin:0 0 14px}#balls span{flex:1;max-width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,42px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
 #res div{display:grid;grid-template-columns:7em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--lin)}#res b{font:700 19px Bitter,serif}
@@ -61,7 +61,7 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 13.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 14.</p></section>
 </main>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-p="sorteo">Sorteo</button><button role="tab" data-p="totales">Balance</button><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="anadir">Añadir</button></nav>
 <script>
@@ -88,7 +88,7 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=13;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=14;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const dinero=x=>{x=x.replace(/[€\s]/g,'');return x.includes(',')?+x.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(x)?+x.replace(/\./g,''):+x};
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
@@ -116,7 +116,7 @@ function pinta(){
     const d=el('details','t'+(p.bruto?' win':'')),s=el('summary'),r=el('div','tri'),comp=(t.pct??100)<100;
     const e0=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always',maximumFractionDigits:0}),pg=!R.gordo;
     r.className='tri fila'+(pg?' cuatro':'');r.append(dato('Se juega',eur(parte(t))),dato('Pagado',eur(pago(t))));if(pg)r.append(dato('Con el Gordo',e0(400000*k)));
-    r.append(p.bruto?dato('Premio',(pg&&p.bruto*k>=1e4?e0:eur)(p.bruto*k),'pr'):dato('Premio',p.man||todo?'Sin premio':m.length?'Aún no':'Pendiente','nop'));
+    r.append(p.bruto?dato('Premio',(pg&&p.bruto*k>=1e4?e0:eur)(p.bruto*k),'pr'):dato('Premio',p.man||todo?'Sin premio':m.length?'Aún no':'Pendiente',p.man||todo?'nop':'pend'));
     s.append(el('div','n',t.n),el('div','q',[tipo(t),t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);
     if(comp&&(pg||p.bruto))s.append(el('div','q lt',(t.e>20?'Entre todos: ':'Décimo entero: ')+[pg&&e0(400000*t.e/20)+' con el Gordo',p.bruto&&eur(p.bruto*t.e/20)+' de premio'].filter(Boolean).join(' · ')));
     const c=el('div','det');
@@ -134,7 +134,7 @@ function pinta(){
   if(!T.length){const b=el('button','','Añadir números');b.type='button';b.onclick=()=>ir('anadir');$('lista').append(el('p','','Todavía no hay números. Añádelos uno a uno o pega una lista.'),b)}
   const g=sum(X),n=[];
   $('gana').replaceChildren();if(T.length&&(m.length||g[2])){const w=X.filter(x=>x.p.bruto).length,b=el('div','per todo');b.append(el('div','c',w?'Habéis ganado '+eur(g[2]):todo?'No hay premio con los datos cargados':'Por ahora no hay premio'),el('div','mut',w?nums(w)+(w===1?' premiado':' premiados')+(g[2]-g[3]>.004?' · '+eur(g[3])+' netos':'')+(todo?'':' · faltan resultados'):todo?'Compruébalo en la lista oficial.':'Faltan resultados.'));$('gana').append(b)}
-  const bloque=(tit,a,c)=>{const y=sum(a);const d=el('div',c),h=el('div','c'),f=el('div','tri');h.append(el('span','',tit),el('span','mut',nums(y[4])));f.append(...tres(y[1],y[0],y[2],y[3]));if(!y[2])f.append(dato('Premio',todo?'Sin premio':m.length?'Por ahora, no':'Pendiente'));d.append(h,el('div','mut',cuenta(a)),f);return d};
+  const bloque=(tit,a,c)=>{const y=sum(a);const d=el('div',c),h=el('div','c'),f=el('div','tri');h.append(el('span','',tit),el('span','mut',nums(y[4])));f.append(...tres(y[1],y[0],y[2],y[3]));if(!y[2])f.append(dato('Premio',todo?'Sin premio':m.length?'Aún no':'Pendiente',todo?'nop':'pend'));d.append(h,el('div','mut',cuenta(a)),f);return d};
   if(T.length){
     const W=X.filter(x=>x.p.bruto).sort((a,b)=>b.p.bruto*b.k-a.p.bruto*a.k),dif=g[3]-g[0],B=el('div','per todo'),c=el('div','bal'),imp=g[2]-g[3]>.004;
     c.append(dato('Invertido',eur(g[0])),dato('Ganado',eur(g[2])));B.append(c);
