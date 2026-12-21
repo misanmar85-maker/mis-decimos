@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis décimos de Navidad</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#b0132f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis décimos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a0e);--ink:light-dark(#24090f,#fbeeee);--red:light-dark(#b0132f,#7d0c21);--soft:light-dark(#fbe9e6,#34141b);--win:light-dark(#ffd23f,#ffd23f);--mut:light-dark(#6d4a50,#d3b1b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:Bitter,Georgia,serif;line-height:1.1}h2{font-size:24px;margin:0 0 14px}
+.w{max-width:760px;margin:auto;padding:28px 16px}p{margin:0 0 12px;max-width:65ch}
+input,select,textarea,button{font:inherit;min-height:46px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid var(--win);outline-offset:2px}
+label{font-size:14px;font-weight:600;display:block}a{color:inherit}.mut{color:var(--mut);font-size:14px}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}main{padding-bottom:env(safe-area-inset-bottom)}h1{font-size:36px;margin:0 0 6px}
+#balls{display:flex;gap:8px;margin:22px 0 10px}
+#balls span{flex:1;max-width:92px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,46px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
+</style>
+<header><div class="w"><h1>Mis décimos de Navidad</h1><div>Sorteo del 22 de diciembre de 2026</div>
+<div id="balls" role="img" aria-label="Gordo pendiente"></div><strong id="estado">Cargando resultados…</strong><div id="rev"></div></div></header>
+<style>
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form.solo .comp,[hidden]{display:none!important}form .full{grid-column:1/-1}
+.t{background:var(--soft);border-radius:10px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.t.win{background:var(--win);color:#24090f}.t .n{font-size:30px;font-weight:700}.t .d{grid-column:1/-1}.par{display:grid;grid-template-columns:1fr 74px;gap:6px}.t .b{display:flex}.t button{width:auto;background:none;color:inherit;text-decoration:underline;padding:0 6px}
+.t.win .mut{color:#4d3510}#total{font:700 24px Bitter,serif;margin:16px 0}
+</style>
+<main><section class="w"><h2>Mis números</h2>
+<form id="f" novalidate>
+<label class="full">Número<input id="num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 cifras"></label>
+<label>Euros en total<input id="eur" inputmode="decimal" value="20" autocomplete="off"></label>
+<label>¿Cómo lo juegas?<select id="tipo"><option value="1">Entero, 100 % mío</option><option value="2">Compartido</option></select></label>
+<div class="comp par"><label>Mi parte<input id="pct" inputmode="decimal" value="50" autocomplete="off"></label><label>En<select id="uni"><option value="p">%</option><option value="e">€</option></select></label></div>
+<label class="comp">Comparto con<input id="con" maxlength="80" autocomplete="off" placeholder="Nombres"></label>
+<label>Me lo vendió<input id="vend" maxlength="60" autocomplete="off" placeholder="Persona o administración"></label>
+<label>Nota (opcional)<input id="nota" maxlength="80" autocomplete="off"></label>
+<button class="full" id="ok">Guardar número</button><button class="full" id="cancela" type="button" hidden>Cancelar edición</button><div id="msg" class="full" role="status"></div></form>
+<p id="inst" class="mut" hidden>Antes de meter tus números, añade la app a la pantalla de inicio: en Safari, Compartir y «Añadir a pantalla de inicio». Los que guardes aquí, en Safari, no pasan al icono.</p>
+<div id="lista"></div><div id="total"></div>
+<p class="mut">Un décimo son 20 €. Si lo compartes, pon el total del décimo y tu parte, en % o en euros. En una participación, pon solo lo que juega; el recargo o donativo no cuenta.</p></section>
+<style>
+#res div{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--soft)}#res b{font:700 19px Bitter,serif}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}textarea{min-height:110px;margin:6px 0 10px}
+</style>
+<section class="w"><h2>Números premiados</h2><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
+<details id="ped"><summary>Añadir la pedrea a mano</summary>
+<p>Pega aquí solo la lista de números de la pedrea. Tienen que salir 1.794 números distintos; si no, no se guarda.</p>
+<label>Lista de la pedrea<textarea id="ptxt"></textarea></label><button id="pbtn" type="button">Guardar pedrea</button><div id="pmsg" role="status"></div></details></section>
+<section class="w"><h2>Copia de seguridad</h2>
+<p>Tus números y nombres se guardan solo en este dispositivo. Copia el texto y guárdalo en Notas para no perderlos.</p>
+<button id="copia" type="button">Copiar mis números</button>
+<details><summary>Recuperar una copia</summary><label>Texto de la copia<textarea id="ctxt"></textarea></label><button id="cbtn" type="button">Recuperar</button></details><div id="cmsg" role="status"></div></section>
+<section class="w"><h2>Antes de cobrar o tirar nada</h2>
+<p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
+<p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo.</p></section></main>
+<script>
+/*CALC*/
+const uno=(n,d)=>String((+n+d+100000)%100000).padStart(5,'0');
+function premios(n,r,ped){
+  const o=[],add=(t,e)=>o.push([t,e]);
+  [['gordo','l Gordo',400000,2000],['segundo','l segundo',125000,1250],['tercero','l tercero',50000,960]].forEach(([k,t,p,a])=>{
+    const g=r[k];if(!g)return;
+    if(n===g){add('Premio: e'+t,p);return}
+    if(n===uno(g,-1)||n===uno(g,1))add('Aproximación a'+t,a);
+    if(n.slice(0,3)===g.slice(0,3))add('Centena de'+t,100);
+    if(n.slice(3)===g.slice(3))add('Dos últimas cifras de'+t,100);
+    if(k==='gordo'&&n[4]===g[4])add('Reintegro',20);
+  });
+  (r.cuartos||[]).forEach(g=>n===g?add('Cuarto premio',20000):n.slice(0,3)===g.slice(0,3)&&add('Centena de un cuarto premio',100));
+  if((r.quintos||[]).includes(n))add('Quinto premio',6000);
+  if(ped&&ped.has(n))add('Pedrea',100);
+  const bruto=o.reduce((s,x)=>s+x[1],0),neto=bruto-o.reduce((s,x)=>s+Math.max(0,x[1]-40000)*.2,0);
+  return{o,bruto,neto};
+}
+const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||[])].filter(Boolean);
+/*FIN*/
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const ok=x=>/^\d{5}$/.test(x);
+let R={},P=null,T=[],cargado=false;const LS='decimos-navidad-2026',LP=LS+'-pedrea';
+function pinta(){
+  const m=mayores(R),grandes=m.length===13,todo=grandes&&P;
+  $('balls').replaceChildren(...(R.gordo||'?????').split('').map(c=>el('span','',c)));
+  $('balls').setAttribute('aria-label',R.gordo?'El Gordo: '+R.gordo:'Gordo pendiente');
+  $('estado').textContent=!cargado?'Cargando resultados…':todo?'Resultados completos, pedrea incluida':grandes?'Están los 13 premios principales. Falta la pedrea':m.length?'Resultados parciales: '+m.length+' de 13 premios principales':'Aún no hay resultados cargados';
+  $('rev').textContent=R.revisado?'Última revisión: '+new Date(R.revisado).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+  let tb=0,tn=0;
+  $('lista').replaceChildren(...T.map(t=>{
+    const p=premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));tb+=p.bruto*k;tn+=p.neto*k;
+    const b=el('button','','Quitar');b.type='button';b.setAttribute('aria-label','Quitar '+t.n);b.onclick=()=>quita(t);
+    const ed=el('button','','Editar'),bs=el('div','b');ed.type='button';ed.setAttribute('aria-label','Editar '+t.n);ed.onclick=()=>edita(t);bs.append(ed,b);
+    c.append(el('div','n',t.n),bs,el('div','d mut',q<100?'Compartido: llevas el '+q.toLocaleString('es-ES',{maximumFractionDigits:2})+' % ('+eur(mio)+' de '+eur(t.e)+')':eur(t.e)+', 100 % tuyo'));
+    [['Con: ',q<100&&t.con],['Me lo vendió: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
+    const s=p.bruto?(q<100?'Premiado, tu parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
+    c.append(el('strong','d',s));
+    p.o.forEach(x=>c.append(el('div','d',x[0]+': '+eur(x[1]*k))));
+    if(p.bruto&&q<100)c.append(el('div','d','Premio total a repartir: '+eur(p.bruto*t.e/20)));
+    if(p.bruto&&!todo)c.append(el('div','d','Puede subir: faltan resultados.'));
+    return c}));
+  if(!T.length)$('lista').append(el('p','','Todavía no has guardado ningún número.'));
+  $('total').textContent=tb?'Total para ti: '+eur(tb)+(tn<tb?' ('+eur(tn)+' netos)':''):'';
+  $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join('  ')],['Quintos',(R.quintos||[]).join('  ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
+  const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';
+  f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
+}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify(T));return true}catch{return false}};
+async function quita(t){try{if(edit===t.id){limpia();$('msg').textContent=''}const a=T;T=T.filter(x=>x.id!==t.id);if(!local()){T=a;throw 0}pinta()}catch{$('msg').textContent='No se ha podido quitar. Inténtalo otra vez.'}}
+let edit=null,uni='p';
+const modo=()=>{$('f').classList.toggle('solo',$('tipo').value==='1');$('ok').textContent=edit?'Guardar cambios':'Guardar número';$('cancela').hidden=!edit};
+const limpia=()=>{edit=null;['num','con','vend','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
+function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
+$('tipo').onchange=modo;
+$('uni').onchange=()=>{const x=$('uni').value,num=i=>+$(i).value.replace(',','.'),e=num('eur'),v=num('pct');if(x!==uni&&e>0&&v>0)$('pct').value=String(+(x==='e'?e*v/100:v/e*100).toFixed(2)).replace('.',',');uni=x};$('cancela').onclick=()=>{limpia();$('msg').textContent=''};modo();
+$('f').onsubmit=async ev=>{ev.preventDefault();
+  const n=$('num').value.trim(),e=+$('eur').value.replace(',','.'),nota=$('nota').value.trim(),vend=$('vend').value.trim(),comp=$('tipo').value==='2',par=+$('pct').value.replace(/[%€]/g,'').trim().replace(',','.'),imp=comp&&$('uni').value==='e'?par:null,pct=!comp?100:imp!=null?imp/e*100:par,con=comp?$('con').value.trim():'';
+  if(!ok(n))return $('msg').textContent='El número debe tener 5 cifras, con los ceros de delante.';
+  if(!(e>0&&e<=100000))return $('msg').textContent='Escribe los euros jugados, por ejemplo 20.';
+  if(comp&&!(pct>0&&pct<100))return $('msg').textContent=imp!=null?'Tu parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Tu parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.';
+  const v={n,e,pct,imp,con,vend,nota},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
+  try{const a=T.slice(),i=T.findIndex(x=>x.id===t.id);i<0?T.push(t):T[i]=t;if(!local()){T=a;throw 0}pinta();
+    $('msg').textContent=n+' guardado'+'.';limpia();$('num').focus()
+  }catch{$('msg').textContent='No se ha podido guardar. Inténtalo otra vez.'}};
+$('pbtn').onclick=async()=>{
+  const m=new Set(mayores(R)),s=[...new Set($('ptxt').value.replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').match(/\b\d{5}\b/g)||[])].filter(x=>!m.has(x));
+  if(s.length!==1794)return $('pmsg').textContent='He encontrado '+s.length+' números y deben ser 1.794. No se ha guardado.';
+  try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
+const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const valido=t=>t&&ok(t.n)&&t.e>0&&typeof t.id==='string'&&(t.pct==null||(t.pct>0&&t.pct<=100))&&(t.imp==null||(t.imp>0&&t.imp<t.e));
+const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,nota})=>({id,n,e,pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),nota:String(nota||'')}));
+const ped=x=>{const a=[...new Set(String(x||'').split(',').filter(ok))];return a.length===1794?new Set(a):null};
+$('copia').onclick=async()=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);$('cmsg').textContent='Copiado: '+T.length+(T.length===1?' número.':' números.')+' Pégalo en Notas.'}catch{$('ctxt').value=x;$('ctxt').closest('details').open=true;$('cmsg').textContent='Cópialo a mano desde el recuadro.'}};
+$('cbtn').onclick=()=>{let a;try{a=limpio(JSON.parse($('ctxt').value))}catch{a=[]}
+  if(!a.length)return $('cmsg').textContent='Ese texto no es una copia válida.';
+  const old=T,ids=new Set(a.map(t=>t.id));T=[...T.filter(t=>!ids.has(t.id)),...a];
+  if(!local()){T=old;return $('cmsg').textContent='No se ha podido guardar.'}
+  $('ctxt').value='';$('cmsg').textContent='Recuperados: '+a.length+'.';pinta()};
+async function resultados(){
+  try{
+    const q=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
+    const d=await q.json(),l=a=>(Array.isArray(a)?a:[]).filter(ok),u=x=>ok(x)?x:'';
+    R={gordo:u(d.gordo),segundo:u(d.segundo),tercero:u(d.tercero),cuartos:l(d.cuartos),quintos:l(d.quintos),revisado:d.revisado,fuentes:Array.isArray(d.fuentes)?d.fuentes:[]};
+    P=ped(d.pedrea)||ped(lee(LP));cargado=true;pinta();
+  }catch{$('estado').textContent=cargado?'Sin conexión: puede que estos resultados no sean los últimos':'No se han podido cargar los resultados. Revisa la conexión.'}
+}
+try{T=limpio(JSON.parse(lee(LS)))}catch{}
+$('inst').hidden=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+pinta();resultados();setInterval(resultados,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resultados()});
+}
+</script></body></html>
