@@ -56,12 +56,12 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <button id="copia" type="button">Copiar mis números</button><div id="cmsg2" role="status"></div></section>
 <section class="w" id="p-sorteo" hidden><h2>Sorteo del 22 de diciembre de 2026</h2>
 <div id="balls" role="img" aria-label="Gordo pendiente"></div><div id="gana"></div><p id="rev" class="mut"></p><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
-<details class="x"><summary>Añadir la pedrea a mano</summary><p>Pega solo la lista de números de la pedrea. Tienen que salir 1.794 números distintos; si no, no se guarda.</p>
+<details class="x"><summary>Añadir la pedrea a mano</summary><p>Normalmente se carga sola. Si tarda, abre la lista completa de la pedrea de 2026 en un periódico, cópiala y pégala aquí. Solo se guarda si salen exactamente 1.794 números.</p>
 <label>Lista de la pedrea<textarea id="ptxt"></textarea></label><button id="pbtn" type="button">Guardar pedrea</button><div id="pmsg" role="status"></div></details>
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 12.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 13.</p></section>
 </main>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-p="sorteo">Sorteo</button><button role="tab" data-p="totales">Balance</button><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="anadir">Añadir</button></nav>
 <script>
@@ -88,7 +88,7 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=12;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=13;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const dinero=x=>{x=x.replace(/[€\s]/g,'');return x.includes(',')?+x.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(x)?+x.replace(/\./g,''):+x};
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
@@ -170,9 +170,15 @@ $('f').onsubmit=ev=>{ev.preventDefault();const di=x=>{$('msg').textContent=x};
   const era=edit,t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),n,e,pct,imp,cos,man,con:comp?$('con').value.trim():'',vend:$('vend').value.trim(),pag:$('pag').value.trim(),nota:$('nota').value.trim()};
   if(!cambia(era?T.map(x=>x.id===era?t:x):[...T,t]))return di('No se ha podido guardar. Inténtalo otra vez.');
   limpia();if(era){di('');ir('numeros')}else{di(n+' guardado.');$('num').focus()}};
-$('pbtn').onclick=()=>{const m=new Set(mayores(R)),s=[...new Set($('ptxt').value.replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').match(/\b\d{5}\b/g)||[])].filter(x=>!m.has(x));
+function leePedrea(x){const m=new Set(mayores(R)),l=a=>[...new Set(a)].filter(n=>!m.has(n)),
+    a=l(x.split(/[\n\t]+/).map(y=>y.trim().replace(/^(\d{1,2})\.(\d{3})$/,'$1$2')).filter(y=>/^\d{1,5}$/.test(y)).map(y=>y.padStart(5,'0'))),
+    b=l(x.replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').match(/\b\d{5}\b/g)||[]);
+  return a.length===1794?a:b.length===1794?b:a.length>b.length?a:b}
+$('pbtn').onclick=()=>{
+  if(mayores(R).length<13)return $('pmsg').textContent='Espera a que estén cargados los 13 premios principales.';
+  const s=leePedrea($('ptxt').value);
   if(s.length!==1794)return $('pmsg').textContent='He encontrado '+s.length+' números y deben ser 1.794. No se ha guardado.';
-  try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
+  try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada: 1.794 números.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
 const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const valido=t=>t&&ok(t.n)&&t.e>0&&typeof t.id==='string'&&(t.pct==null||(t.pct>0&&t.pct<=100))&&(t.imp==null||(t.imp>0&&t.imp<t.e));
 const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,cos,man,con,vend,pag,nota})=>{const m=!pag&&/^Pagado por (.+)$/.exec(nota||'');if(m){pag=m[1];nota=''}return{id,n,e,pct:pct??100,imp:imp??null,cos:typeof cos==='number'&&cos>=0?cos:null,man:typeof man==='number'&&man>=0?man:null,con:String(con||''),vend:String(vend||''),pag:String(pag||''),nota:String(nota||'')}});
