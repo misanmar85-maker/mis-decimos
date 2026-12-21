@@ -7,30 +7,36 @@
 <link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a0e);--ink:light-dark(#24090f,#fbeeee);--red:light-dark(#b0132f,#7d0c21);--soft:light-dark(#fbe9e6,#34141b);--win:light-dark(#ffd23f,#ffd23f);--mut:light-dark(#6d4a50,#d3b1b6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.n{font-family:Bitter,Georgia,serif;line-height:1.1}h2{font-size:24px;margin:0 0 14px}
-.w{max-width:760px;margin:auto;padding:28px 16px}p{margin:0 0 12px;max-width:65ch}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a0e);--ink:light-dark(#24090f,#fbeeee);--red:light-dark(#b0132f,#7d0c21);--soft:light-dark(#fbe9e6,#34141b);--win:#ffd23f;--mut:light-dark(#6d4a50,#d3b1b6);--lin:light-dark(#ecd3d1,#4d232b)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,.n,.big{font-family:Bitter,Georgia,serif;line-height:1.1;font-weight:700}h2{font-size:22px;margin:0 0 12px}
+.w{max-width:720px;margin:auto;padding:18px 16px}p{margin:0 0 12px;max-width:65ch}.mut{color:var(--mut);font-size:14px}
 input,select,textarea,button{font:inherit;min-height:46px;border-radius:8px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
 button{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid var(--win);outline-offset:2px}
-label{font-size:14px;font-weight:600;display:block}a{color:inherit}.mut{color:var(--mut);font-size:14px}
+label{font-size:14px;font-weight:600;display:block}a{color:inherit}summary{cursor:pointer}
+header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}header .w{padding-block:14px}h1{font-size:25px;margin:0 0 3px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--lin);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:var(--mut);padding:4px 2px;font-size:15px;min-height:52px}nav button[aria-selected=true]{background:var(--red);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:3px 16px}.chips button{flex:none;width:auto;background:var(--soft);color:var(--ink);border-radius:23px;padding:6px 16px}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.t{border-bottom:1px solid var(--lin)}.t summary{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;padding:10px 6px;list-style:none;min-height:58px}.t summary::-webkit-details-marker{display:none}
+.t .n{font-size:22px}.t .q{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.t .r{text-align:right;font-weight:600;white-space:nowrap}.t .r small{display:block;font-weight:400;font-size:13px}
+.t.win{background:var(--win);color:#24090f;border-radius:8px;border:0;margin-bottom:4px}.t.win .q{color:#4d3510}.det{padding:0 6px 12px}.b{display:flex;gap:8px;margin-top:10px;max-width:320px}.b button+button{background:none;color:inherit;border:1px solid currentColor}
+.ord{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin-bottom:8px}.ord p{margin:0}.big{font-size:40px;margin:2px 0 4px}.per{padding:14px 0;border-top:1px solid var(--lin)}.per .c{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}.bar{height:10px;border-radius:5px;background:var(--soft);margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}form .full{grid-column:1/-1}form.solo .comp{display:none!important}.par{display:grid;grid-template-columns:1fr 74px;gap:6px}
+#balls{display:flex;gap:8px;margin:0 0 14px}#balls span{flex:1;max-width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,42px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
+#res div{display:grid;grid-template-columns:7em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--lin)}#res b{font:700 19px Bitter,serif}
+details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-height:110px;margin:6px 0 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>
-header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}main{padding-bottom:env(safe-area-inset-bottom)}h1{font-size:36px;margin:0 0 6px}
-#balls{display:flex;gap:8px;margin:22px 0 10px}
-#balls span{flex:1;max-width:92px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,46px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
-</style>
-<header><div class="w"><h1>Mis décimos de Navidad</h1><div>Sorteo del 22 de diciembre de 2026</div>
-<div id="balls" role="img" aria-label="Gordo pendiente"></div><strong id="estado">Cargando resultados…</strong><div id="rev"></div><button id="nueva" type="button" hidden style="margin-top:14px;background:var(--win);color:#24090f">Hay una versión nueva. Actualizar</button></div></header>
-<style>
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form.solo .comp,[hidden]{display:none!important}form .full{grid-column:1/-1}
-.t{background:var(--soft);border-radius:10px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
-.t.win{background:var(--win);color:#24090f}.t .n{font-size:30px;font-weight:700}.t .d{grid-column:1/-1}.par{display:grid;grid-template-columns:1fr 74px;gap:6px}.t .b{display:flex}.t button{width:auto;background:none;color:inherit;text-decoration:underline;padding:0 6px}
-.t.win .mut{color:#4d3510}#total{font:700 24px Bitter,serif;margin:16px 0}
-</style>
-<main><section class="w"><h2>Mis números</h2>
+<header><div class="w"><h1>Mis décimos de Navidad</h1><div id="estado">Cargando resultados…</div>
+<button id="nueva" type="button" hidden style="margin-top:12px;background:var(--win);color:#24090f">Hay una versión nueva. Actualizar</button></div></header>
+<main>
+<section class="w" id="p-numeros"><div class="chips" id="chips" role="group" aria-label="Filtrar por quien paga"></div><div class="ord"><p id="cab" class="mut"></p><label>Ordenar por<select id="ord"><option value="n">Número</option><option value="p">Premio</option><option value="e">Importe jugado</option><option value="q">Persona</option></select></label></div><div id="lista"></div></section>
+<section class="w" id="p-totales" hidden><div id="tot"></div></section>
+<section class="w" id="p-anadir" hidden>
+<p id="inst" class="mut" hidden>Antes de meter tus números, añade la app a la pantalla de inicio: en Safari, Compartir y «Añadir a pantalla de inicio». Los que guardes aquí, en Safari, no pasan al icono.</p>
+<h2 id="tit">Añadir un número</h2>
 <form id="f" novalidate>
 <label class="full">Número<input id="num" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 cifras"></label>
 <label>Euros en total<input id="eur" inputmode="decimal" value="20" autocomplete="off"></label>
@@ -38,29 +44,25 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}form
 <div class="comp par"><label>Nuestra parte<input id="pct" inputmode="decimal" value="50" autocomplete="off"></label><label>En<select id="uni"><option value="p">%</option><option value="e">€</option></select></label></div>
 <label class="comp">Comparto con<input id="con" maxlength="80" autocomplete="off" placeholder="Nombres"></label>
 <label>Pagado por<input id="pag" list="pagl" maxlength="40" autocomplete="off" placeholder="Quién lo paga"><datalist id="pagl"></datalist></label>
-<label>Lugar o vendedor<input id="vend" maxlength="60" autocomplete="off" placeholder="Dónde o quién"></label>
+<label>Importe pagado<input id="cos" inputmode="decimal" autocomplete="off" placeholder="Igual que se juega"></label>
+<label class="full">Lugar o vendedor<input id="vend" maxlength="60" autocomplete="off" placeholder="Dónde o quién"></label>
 <label class="full">Nota (opcional)<input id="nota" maxlength="80" autocomplete="off"></label>
 <button class="full" id="ok">Guardar número</button><button class="full" id="cancela" type="button" hidden>Cancelar edición</button><div id="msg" class="full" role="status"></div></form>
-<p id="inst" class="mut" hidden>Antes de meter tus números, añade la app a la pantalla de inicio: en Safari, Compartir y «Añadir a pantalla de inicio». Los que guardes aquí, en Safari, no pasan al icono.</p>
-<div id="resumen"></div><div id="lista"></div>
-<p class="mut">Un décimo son 20 €. Si lo compartes, pon el total del décimo y vuestra parte, en % o en euros. En el resumen, cada premio se asigna a quien pagó. En una participación, pon solo lo que juega; el recargo o donativo no cuenta.</p></section>
-<style>
-#resumen table{width:100%;border-collapse:collapse;margin:0 0 18px}#resumen th,#resumen td{padding:9px 4px;border-bottom:1px solid var(--mut);text-align:right;vertical-align:top}#resumen th:first-child,#resumen td:first-child{text-align:left}#resumen tr:last-child td{font-weight:700;border:0}
-#res div{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--soft)}#res b{font:700 19px Bitter,serif}
-summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}textarea{min-height:110px;margin:6px 0 10px}
-</style>
-<section class="w"><h2>Números premiados</h2><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
-<details id="ped"><summary>Añadir la pedrea a mano</summary>
-<p>Pega aquí solo la lista de números de la pedrea. Tienen que salir 1.794 números distintos; si no, no se guarda.</p>
-<label>Lista de la pedrea<textarea id="ptxt"></textarea></label><button id="pbtn" type="button">Guardar pedrea</button><div id="pmsg" role="status"></div></details></section>
-<section class="w"><h2>Copia de seguridad</h2>
-<p>Tus números y nombres se guardan solo en este dispositivo. Copia el texto y guárdalo en Notas para no perderlos.</p>
-<button id="copia" type="button">Copiar mis números</button>
-<details><summary>Recuperar una copia</summary><label>Texto de la copia<textarea id="ctxt"></textarea></label><button id="cbtn" type="button">Recuperar</button></details><div id="cmsg" role="status"></div></section>
-<section class="w"><h2>Antes de cobrar o tirar nada</h2>
+<p class="mut">Un décimo son 20 €. Si lo compartes, pon el total del décimo y vuestra parte. En las participaciones, lo que se juega no incluye el donativo; ponlo en «Importe pagado».</p>
+<h2>Pegar una lista</h2>
+<label>Texto de la lista<textarea id="ctxt"></textarea></label><button id="cbtn" type="button">Cargar la lista</button><div id="cmsg" role="status"></div>
+<h2 style="margin-top:26px">Copia de seguridad</h2><p>Todo se guarda solo en este dispositivo. Copia el texto y guárdalo en Notas para no perderlo.</p>
+<button id="copia" type="button">Copiar mis números</button><div id="cmsg2" role="status"></div></section>
+<section class="w" id="p-sorteo" hidden><h2>Sorteo del 22 de diciembre de 2026</h2>
+<div id="balls" role="img" aria-label="Gordo pendiente"></div><p id="rev" class="mut"></p><div id="res"></div><p id="fuentes" class="mut" style="margin-top:12px"></p>
+<details class="x"><summary>Añadir la pedrea a mano</summary><p>Pega solo la lista de números de la pedrea. Tienen que salir 1.794 números distintos; si no, no se guarda.</p>
+<label>Lista de la pedrea<textarea id="ptxt"></textarea></label><button id="pbtn" type="button">Guardar pedrea</button><div id="pmsg" role="status"></div></details>
+<h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">Versión 5. El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo.</p></section></main>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 6.</p></section>
+</main>
+<nav role="tablist" aria-label="Secciones"><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="totales">Totales</button><button role="tab" data-p="anadir">Añadir</button><button role="tab" data-p="sorteo">Sorteo</button></nav>
 <script>
 /*CALC*/
 const uno=(n,d)=>String((+n+d+100000)%100000).padStart(5,'0');
@@ -84,82 +86,91 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 /*FIN*/
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2});
-const ok=x=>/^\d{5}$/.test(x);
-let R={},P=null,T=[],cargado=false;const LS='decimos-navidad-2026',LP=LS+'-pedrea';
+const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=6;
+let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
+const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
+const nums=c=>c+(c===1?' número':' números');
+function ir(p){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+p);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ir(b.dataset.p));
 function pinta(){
   const m=mayores(R),grandes=m.length===13,todo=grandes&&P;
-  $('balls').replaceChildren(...(R.gordo||'?????').split('').map(c=>el('span','',c)));
-  $('balls').setAttribute('aria-label',R.gordo?'El Gordo: '+R.gordo:'Gordo pendiente');
+  $('balls').replaceChildren(...(R.gordo||'?????').split('').map(c=>el('span','',c)));$('balls').setAttribute('aria-label',R.gordo?'El Gordo: '+R.gordo:'Gordo pendiente');
   $('estado').textContent=!cargado?'Cargando resultados…':todo?'Resultados completos, pedrea incluida':grandes?'Están los 13 premios principales. Falta la pedrea':m.length?'Resultados parciales: '+m.length+' de 13 premios principales':'Aún no hay resultados cargados';
   $('rev').textContent=R.revisado?'Última revisión: '+new Date(R.revisado).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
-  const G=Object.create(null);
-  $('lista').replaceChildren(...T.map(t=>{
-    const p=premios(t.n,R,P),q=t.pct??100,mio=t.imp??t.e*q/100,k=mio/20,c=el('div','t'+(p.bruto?' win':''));const g=G[t.pag||'Sin indicar']??=[0,0,0];[mio,p.bruto*k,p.neto*k].forEach((x,i)=>g[i]+=x);
-    const b=el('button','','Quitar');b.type='button';b.setAttribute('aria-label','Quitar '+t.n);b.onclick=()=>quita(t);
-    const ed=el('button','','Editar'),bs=el('div','b');ed.type='button';ed.setAttribute('aria-label','Editar '+t.n);ed.onclick=()=>edita(t);bs.append(ed,b);
-    c.append(el('div','n',t.n),bs,el('div','d mut',q<100?'Se juegan '+eur(t.e)+': vuestra parte, '+eur(mio)+'; '+(t.con||'la otra parte')+', '+eur(t.e-mio):eur(t.e)+' jugados, sin compartir'));
-    [['Pagado por: ',t.pag],['Compartido con: ',q<100&&t.con],['Lugar: ',t.vend],['Nota: ',t.nota]].forEach(([a,x])=>x&&c.append(el('div','d mut',a+x)));
-    const s=p.bruto?(q<100?'Premiado, vuestra parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo';
-    c.append(el('strong','d',s));
-    p.o.forEach(x=>c.append(el('div','d',x[0]+': '+eur(x[1]*k))));
-    if(p.bruto&&q<100)c.append(el('div','d','Premio total a repartir: '+eur(p.bruto*t.e/20)));
-    if(p.bruto&&!todo)c.append(el('div','d','Puede subir: faltan resultados.'));
-    return c}));
-  if(!T.length)$('lista').append(el('p','','Todavía no has guardado ningún número.'));
-  const tab=el('table'),fila=(c,a)=>{const f=el('tr');a.forEach(x=>f.append(el(c,'',x)));return f},K=Object.keys(G).sort((a,b)=>a.localeCompare(b,'es')),pr=g=>g[1]?eur(g[1])+(g[1]-g[2]>.004?' ('+eur(g[2])+' netos)':''):'–';
-  tab.append(fila('th',['Pagado por','Juega','Premio']),...K.map(k=>fila('td',[k,eur(G[k][0]),pr(G[k])])),fila('td',['Total',...(g=>[eur(g[0]),pr(g)])(K.reduce((a,k)=>a.map((x,i)=>x+G[k][i]),[0,0,0]))]));
-  $('resumen').replaceChildren(...(T.length?[tab]:[]));
-  $('pagl').replaceChildren(...K.filter(k=>k!=='Sin indicar').map(k=>{const o=el('option');o.value=k;return o}));
+  const X=T.map(t=>({t,p:premios(t.n,R,P),k:parte(t)/20})),K=[...new Set(T.map(quien))].sort((a,b)=>(a===SIN)-(b===SIN)||a.localeCompare(b,'es'));
+  if(!K.includes(filtro))filtro='';
+  const sum=a=>a.reduce((s,{t,p,k})=>[s[0]+pago(t),s[1]+parte(t),s[2]+p.bruto*k,s[3]+p.neto*k,s[4]+1],[0,0,0,0,0]);
+  $('chips').replaceChildren(...(K.length>1?['',...K]:[]).map(k=>{const b=el('button','',k||'Todos');b.type='button';b.setAttribute('aria-pressed',k===filtro);b.onclick=()=>{filtro=k;pinta()};return b}));
+  const V=X.filter(x=>!filtro||quien(x.t)===filtro).sort((a,b)=>({p:b.p.bruto*b.k-a.p.bruto*a.k,e:b.k-a.k,q:quien(a.t).localeCompare(quien(b.t),'es')})[$('ord').value]||a.t.n.localeCompare(b.t.n)||b.k-a.k),v=sum(V);
+  $('cab').textContent=T.length?nums(v[4])+' · '+eur(v[0])+' invertidos'+(v[2]?' · '+eur(v[2])+' en premios':''):'';
+  $('lista').replaceChildren(...V.map(({t,p,k})=>{
+    const d=el('details','t'+(p.bruto?' win':'')),s=el('summary'),r=el('div','r',p.bruto?eur(p.bruto*k):eur(parte(t))),comp=(t.pct??100)<100;
+    r.append(el('small','',p.bruto?'premio':'se juega'));s.append(el('div','n',t.n),el('div','q',[t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);
+    const c=el('div','det');
+    c.append(el('strong','',p.bruto?(comp?'Premiado, vuestra parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo'));
+    p.o.forEach(x=>c.append(el('div','',x[0]+': '+eur(x[1]*k))));
+    if(p.bruto&&comp)c.append(el('div','','Premio total a repartir: '+eur(p.bruto*t.e/20)));
+    if(p.bruto&&!todo)c.append(el('div','','Puede subir: faltan resultados.'));
+    if(comp)c.append(el('div','','Se juegan '+eur(t.e)+': vuestra parte, '+eur(parte(t))+'; '+(t.con||'la otra parte')+', '+eur(t.e-parte(t))));
+    c.append(el('div','','Se juega '+eur(parte(t))+', pagado '+eur(pago(t))+(t.pag?' por '+t.pag:'')));
+    if(t.vend)c.append(el('div','','Lugar: '+t.vend));if(t.nota)c.append(el('div','','Nota: '+t.nota));
+    const b=el('div','b'),e=el('button','','Editar'),q=el('button','','Quitar');e.type=q.type='button';e.setAttribute('aria-label','Editar '+t.n);q.setAttribute('aria-label','Quitar '+t.n);e.onclick=()=>edita(t);
+    q.onclick=()=>{if(q.dataset.s)return quita(t);q.dataset.s=1;q.textContent='¿Seguro? Quitar'};b.append(e,q);c.append(b);d.append(s,c);
+    d.open=abiertos.has(t.id);d.ontoggle=()=>d.open?abiertos.add(t.id):abiertos.delete(t.id);return d}));
+  if(!T.length){const b=el('button','','Añadir números');b.type='button';b.onclick=()=>ir('anadir');$('lista').append(el('p','','Todavía no hay números. Añádelos uno a uno o pega una lista.'),b)}
+  const g=sum(X),n=[];
+  if(T.length){n.push(el('div','mut','Total invertido'),el('div','big',eur(g[0])),el('p','','Se juegan '+eur(g[1])+' en '+nums(g[4])+'.'));
+    if(g[2])n.push(el('p','','Premios: '+eur(g[2])+(g[2]-g[3]>.004?' ('+eur(g[3])+' netos)':'')));
+    n.push(el('h2','','Por persona'),...K.map(k=>{const y=sum(X.filter(x=>quien(x.t)===k)),d=el('div','per'),c=el('div','c'),b=el('div','bar'),i=el('i');c.append(el('span','',k),el('span','',eur(y[0])));i.style.width=(g[0]?y[0]/g[0]*100:0)+'%';b.append(i);d.append(c,b,el('div','mut',nums(y[4])+' · juega '+eur(y[1])+(y[2]?' · premios '+eur(y[2])+(y[2]-y[3]>.004?' ('+eur(y[3])+' netos)':''):'')));return d}),el('p','mut','Cada premio se asigna a quien pagó el número.'))}
+  else n.push(el('p','','Aquí verás lo invertido por cada persona cuando añadas números.'));
+  $('tot').replaceChildren(...n);
+  $('pagl').replaceChildren(...K.filter(k=>k!==SIN).map(k=>{const o=el('option');o.value=k;return o}));
   $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join('  ')],['Quintos',(R.quintos||[]).join('  ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
-  const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';
-  f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
+  const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
 }
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(T));return true}catch{return false}};
-async function quita(t){try{if(edit===t.id){limpia();$('msg').textContent=''}const a=T;T=T.filter(x=>x.id!==t.id);if(!local()){T=a;throw 0}pinta()}catch{$('msg').textContent='No se ha podido quitar. Inténtalo otra vez.'}}
+const cambia=n=>{const a=T;T=n;if(local()){pinta();return true}T=a;return false};
+function quita(t){if(edit===t.id)limpia();if(!cambia(T.filter(x=>x.id!==t.id)))$('cab').textContent='No se ha podido quitar. Inténtalo otra vez.'}
 let edit=null,uni='p';
-const modo=()=>{$('f').classList.toggle('solo',$('tipo').value==='1');$('ok').textContent=edit?'Guardar cambios':'Guardar número';$('cancela').hidden=!edit};
-const limpia=()=>{edit=null;['num','con','vend','pag','nota'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
-function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=String(t.e).replace('.',',');$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?String(t.imp??q).replace('.',','):'50';$('con').value=t.con||'';$('vend').value=t.vend||'';$('pag').value=t.pag||'';$('nota').value=t.nota||'';$('msg').textContent='Editando '+t.n+'.';modo();$('num').focus();$('f').scrollIntoView({block:'center'})}
-$('tipo').onchange=modo;
-$('uni').onchange=()=>{const x=$('uni').value,num=i=>+$(i).value.replace(',','.'),e=num('eur'),v=num('pct');if(x!==uni&&e>0&&v>0)$('pct').value=String(+(x==='e'?e*v/100:v/e*100).toFixed(2)).replace('.',',');uni=x};$('cancela').onclick=()=>{limpia();$('msg').textContent=''};modo();
-$('f').onsubmit=async ev=>{ev.preventDefault();
-  const n=$('num').value.trim(),e=+$('eur').value.replace(',','.'),nota=$('nota').value.trim(),vend=$('vend').value.trim(),pag=$('pag').value.trim(),comp=$('tipo').value==='2',par=+$('pct').value.replace(/[%€]/g,'').trim().replace(',','.'),imp=comp&&$('uni').value==='e'?par:null,pct=!comp?100:imp!=null?imp/e*100:par,con=comp?$('con').value.trim():'';
-  if(!ok(n))return $('msg').textContent='El número debe tener 5 cifras, con los ceros de delante.';
-  if(!(e>0&&e<=100000))return $('msg').textContent='Escribe los euros jugados, por ejemplo 20.';
-  if(comp&&!(pct>0&&pct<100))return $('msg').textContent=imp!=null?'Vuestra parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Vuestra parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.';
-  const v={n,e,pct,imp,con,vend,pag,nota},t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),...v};
-  try{const a=T.slice(),i=T.findIndex(x=>x.id===t.id);i<0?T.push(t):T[i]=t;if(!local()){T=a;throw 0}pinta();
-    $('msg').textContent=n+' guardado'+'.';limpia();$('num').focus()
-  }catch{$('msg').textContent='No se ha podido guardar. Inténtalo otra vez.'}};
-$('pbtn').onclick=async()=>{
-  const m=new Set(mayores(R)),s=[...new Set($('ptxt').value.replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').match(/\b\d{5}\b/g)||[])].filter(x=>!m.has(x));
+const modo=()=>{$('f').classList.toggle('solo',$('tipo').value==='1');$('tit').textContent=edit?'Editar un número':'Añadir un número';$('ok').textContent=edit?'Guardar cambios':'Guardar número';$('cancela').hidden=!edit};
+const limpia=()=>{edit=null;['num','con','vend','pag','nota','cos'].forEach(i=>$(i).value='');$('eur').value='20';$('tipo').value='1';$('uni').value=uni='p';$('pct').value='50';modo()};
+function edita(t){edit=t.id;const q=t.pct??100;$('num').value=t.n;$('eur').value=txt(t.e);$('tipo').value=q<100?'2':'1';$('uni').value=uni=t.imp!=null?'e':'p';$('pct').value=q<100?txt(t.imp??q):'50';$('con').value=t.con;$('vend').value=t.vend;$('pag').value=t.pag;$('nota').value=t.nota;$('cos').value=t.cos!=null?txt(t.cos):'';$('msg').textContent='';modo();ir('anadir')}
+$('tipo').onchange=modo;$('cancela').onclick=()=>{limpia();ir('numeros')};modo();
+$('uni').onchange=()=>{const x=$('uni').value,e=dec('eur'),v=dec('pct');if(x!==uni&&e>0&&v>0)$('pct').value=txt(+(x==='e'?e*v/100:v/e*100).toFixed(2));uni=x};
+$('f').onsubmit=ev=>{ev.preventDefault();const di=x=>{$('msg').textContent=x};
+  const n=$('num').value.trim(),e=dec('eur'),comp=$('tipo').value==='2',par=dec('pct'),imp=comp&&$('uni').value==='e'?par:null,pct=!comp?100:imp!=null?imp/e*100:par,cos=$('cos').value.trim()===''?null:dec('cos');
+  if(!ok(n))return di('El número debe tener 5 cifras, con los ceros de delante.');
+  if(!(e>0&&e<=100000))return di('Escribe los euros jugados, por ejemplo 20.');
+  if(comp&&!(pct>0&&pct<100))return di(imp!=null?'Vuestra parte en euros debe ser mayor que 0 y menor que el total ('+eur(e)+').':'Vuestra parte debe ser un porcentaje entre 0 y 100, por ejemplo 50.');
+  if(cos!=null&&!(cos>=0&&cos<=100000))return di('El importe pagado no es válido.');
+  const era=edit,t={id:edit||'d'+Date.now()+Math.random().toString(36).slice(2,6),n,e,pct,imp,cos,con:comp?$('con').value.trim():'',vend:$('vend').value.trim(),pag:$('pag').value.trim(),nota:$('nota').value.trim()};
+  if(!cambia(era?T.map(x=>x.id===era?t:x):[...T,t]))return di('No se ha podido guardar. Inténtalo otra vez.');
+  limpia();if(era){di('');ir('numeros')}else{di(n+' guardado.');$('num').focus()}};
+$('pbtn').onclick=()=>{const m=new Set(mayores(R)),s=[...new Set($('ptxt').value.replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').match(/\b\d{5}\b/g)||[])].filter(x=>!m.has(x));
   if(s.length!==1794)return $('pmsg').textContent='He encontrado '+s.length+' números y deben ser 1.794. No se ha guardado.';
   try{localStorage.setItem(LP,s.join(','));P=new Set(s);pinta();$('ptxt').value='';$('pmsg').textContent='Pedrea guardada.'}catch{$('pmsg').textContent='No se ha podido guardar la pedrea.'}};
 const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const valido=t=>t&&ok(t.n)&&t.e>0&&typeof t.id==='string'&&(t.pct==null||(t.pct>0&&t.pct<=100))&&(t.imp==null||(t.imp>0&&t.imp<t.e));
-const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,con,vend,pag,nota})=>{const m=!pag&&/^Pagado por (.+)$/.exec(nota||'');if(m){pag=m[1];nota=''}return{id,n,e,pct:pct??100,imp:imp??null,con:String(con||''),vend:String(vend||''),pag:String(pag||''),nota:String(nota||'')}});
+const limpio=a=>(Array.isArray(a)?a:[]).filter(valido).map(({id,n,e,pct,imp,cos,con,vend,pag,nota})=>{const m=!pag&&/^Pagado por (.+)$/.exec(nota||'');if(m){pag=m[1];nota=''}return{id,n,e,pct:pct??100,imp:imp??null,cos:typeof cos==='number'&&cos>=0?cos:null,con:String(con||''),vend:String(vend||''),pag:String(pag||''),nota:String(nota||'')}});
 const ped=x=>{const a=[...new Set(String(x||'').split(',').filter(ok))];return a.length===1794?new Set(a):null};
-$('copia').onclick=async()=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);$('cmsg').textContent='Copiado: '+T.length+(T.length===1?' número.':' números.')+' Pégalo en Notas.'}catch{$('ctxt').value=x;$('ctxt').closest('details').open=true;$('cmsg').textContent='Cópialo a mano desde el recuadro.'}};
+$('copia').onclick=async()=>{const x=JSON.stringify(T);try{await navigator.clipboard.writeText(x);$('cmsg2').textContent='Copiado: '+nums(T.length)+'. Pégalo en Notas.'}catch{$('ctxt').value=x;$('cmsg2').textContent='Cópialo a mano desde el recuadro de «Pegar una lista».'}};
 $('cbtn').onclick=()=>{let a;try{a=limpio(JSON.parse($('ctxt').value))}catch{a=[]}
-  if(!a.length)return $('cmsg').textContent='Ese texto no es una copia válida.';
-  const old=T,ids=new Set(a.map(t=>t.id));T=[...T.filter(t=>!ids.has(t.id)),...a];
-  if(!local()){T=old;return $('cmsg').textContent='No se ha podido guardar.'}
-  $('ctxt').value='';$('cmsg').textContent='Recuperados: '+a.length+'.';pinta()};
-const VERSION=5;let ultima=VERSION;
+  if(!a.length)return $('cmsg').textContent='Ese texto no es una lista válida. Cópialo entero, con los corchetes.';
+  const ids=new Set(a.map(t=>t.id));if(!cambia([...T.filter(t=>!ids.has(t.id)),...a]))return $('cmsg').textContent='No se ha podido guardar.';
+  $('ctxt').value='';$('cmsg').textContent='Cargados: '+nums(a.length)+'.';ir('numeros')};
 async function version(){try{const q=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(q.ok){ultima=(await q.json()).version;$('nueva').hidden=!(ultima>VERSION)}}catch{}}
 $('nueva').onclick=()=>location.replace('./?v='+ultima+'-'+Date.now());
 async function resultados(){version();
-  try{
-    const q=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
+  try{const q=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
     const d=await q.json(),l=a=>(Array.isArray(a)?a:[]).filter(ok),u=x=>ok(x)?x:'';
     R={gordo:u(d.gordo),segundo:u(d.segundo),tercero:u(d.tercero),cuartos:l(d.cuartos),quintos:l(d.quintos),revisado:d.revisado,fuentes:Array.isArray(d.fuentes)?d.fuentes:[]};
     P=ped(d.pedrea)||ped(lee(LP));cargado=true;pinta();
-  }catch{$('estado').textContent=cargado?'Sin conexión: puede que estos resultados no sean los últimos':'No se han podido cargar los resultados. Revisa la conexión.'}
-}
+  }catch{$('estado').textContent=cargado?'Sin conexión: puede que estos resultados no sean los últimos':'No se han podido cargar los resultados. Revisa la conexión.'}}
 try{T=limpio(JSON.parse(lee(LS)))}catch{}
 $('inst').hidden=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-pinta();resultados();setInterval(resultados,300000);
+const o=lee(LS+'-orden');if(['n','p','e','q'].includes(o))$('ord').value=o;$('ord').onchange=()=>{try{localStorage.setItem(LS+'-orden',$('ord').value)}catch{}pinta()};
+ir('numeros');pinta();resultados();setInterval(resultados,300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resultados()});
 }
 </script></body></html>
