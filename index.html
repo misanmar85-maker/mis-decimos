@@ -19,10 +19,10 @@ header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}hea
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--lin);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:none;color:var(--mut);padding:4px 2px;font-size:15px;min-height:52px}nav button[aria-selected=true]{background:var(--red);color:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:3px 16px}.chips button{flex:none;width:auto;background:var(--soft);color:var(--ink);border-radius:23px;padding:6px 16px}.chips button[aria-pressed=true]{background:var(--red);color:#fff}
-.t{border-bottom:1px solid var(--lin)}.t summary{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;padding:10px 6px;list-style:none;min-height:58px}.t summary::-webkit-details-marker{display:none}
-.t .n{font-size:22px}.t .q{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.t .r{text-align:right;font-weight:600;white-space:nowrap}.t .r small{display:block;font-weight:400;font-size:13px}
+.t{border-bottom:1px solid var(--lin)}.t summary{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;padding:10px 6px;list-style:none;min-height:58px}.t summary::-webkit-details-marker{display:none}
+.t .n{font-size:22px}.t .q{font-size:14px;color:var(--mut);overflow-wrap:anywhere}.tri{display:flex;flex-wrap:wrap;gap:4px 22px}.tri small{display:block;font-size:13px;color:var(--mut)}.tri b{font-weight:600;white-space:nowrap}.t .tri{grid-column:1/-1;margin-top:5px}.t.win small{color:#4d3510}.t.win .pr b{font-size:19px}
 .t.win{background:var(--win);color:#24090f;border-radius:8px;border:0;margin-bottom:4px}.t.win .q{color:#4d3510}.det{padding:0 6px 12px}.b{display:flex;gap:8px;margin-top:10px;max-width:320px}.b button+button{background:none;color:inherit;border:1px solid currentColor}
-.ord{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin-bottom:8px}.ord p{margin:0}.big{font-size:40px;margin:2px 0 4px}.per{padding:14px 0;border-top:1px solid var(--lin)}.per .c{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}.bar{height:10px;border-radius:5px;background:var(--soft);margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.ord{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin-bottom:8px}.ord p{margin:0}.big{font-size:40px;margin:2px 0 4px}.per{padding:14px 0;border-top:1px solid var(--lin)}.per .c{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}.per .tri{margin-top:8px}.per .tri b{font-size:18px}.per .pr b{background:var(--win);color:#24090f;border-radius:5px;padding:1px 6px;margin-left:-2px}.todo{background:var(--soft);border:0;border-radius:10px;padding:16px;margin-bottom:24px}.todo .tri b{font-size:21px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}form .full{grid-column:1/-1}form.solo .comp{display:none!important}.par{display:grid;grid-template-columns:1fr 74px;gap:6px}
 #balls{display:flex;gap:8px;margin:0 0 14px}#balls span{flex:1;max-width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,9vw,42px) Bitter,serif;color:#2a1508;background:radial-gradient(circle at 34% 28%,#fbe3b4,#dfac62 58%,#a86d2c)}
 #res div{display:grid;grid-template-columns:7em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--lin)}#res b{font:700 19px Bitter,serif}
@@ -60,7 +60,7 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 6.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 7.</p></section>
 </main>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="totales">Totales</button><button role="tab" data-p="anadir">Añadir</button><button role="tab" data-p="sorteo">Sorteo</button></nav>
 <script>
@@ -87,9 +87,11 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=6;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=7;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
+const dato=(a,b,c)=>{const d=el('div',c||'');d.append(el('small','',a),el('b','',b));return d};
+const tres=(j,g,pr,ne)=>[dato('Se juega',eur(j)),dato('Pagado',eur(g)),...(pr?[dato('Premio',eur(pr),'pr')]:[]),...(ne&&pr-ne>.004?[dato('Premio neto',eur(ne),'pr')]:[])];
 const nums=c=>c+(c===1?' número':' números');
 function ir(p){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+p);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ir(b.dataset.p));
@@ -103,10 +105,10 @@ function pinta(){
   const sum=a=>a.reduce((s,{t,p,k})=>[s[0]+pago(t),s[1]+parte(t),s[2]+p.bruto*k,s[3]+p.neto*k,s[4]+1],[0,0,0,0,0]);
   $('chips').replaceChildren(...(K.length>1?['',...K]:[]).map(k=>{const b=el('button','',k||'Todos');b.type='button';b.setAttribute('aria-pressed',k===filtro);b.onclick=()=>{filtro=k;pinta()};return b}));
   const V=X.filter(x=>!filtro||quien(x.t)===filtro).sort((a,b)=>({p:b.p.bruto*b.k-a.p.bruto*a.k,e:b.k-a.k,q:quien(a.t).localeCompare(quien(b.t),'es')})[$('ord').value]||a.t.n.localeCompare(b.t.n)||b.k-a.k),v=sum(V);
-  $('cab').textContent=T.length?nums(v[4])+' · '+eur(v[0])+' invertidos'+(v[2]?' · '+eur(v[2])+' en premios':''):'';
+  $('cab').textContent=T.length?nums(v[4])+' · '+eur(v[1])+' jugados · '+eur(v[0])+' pagados'+(v[2]?' · '+eur(v[2])+' en premios':''):'';
   $('lista').replaceChildren(...V.map(({t,p,k})=>{
-    const d=el('details','t'+(p.bruto?' win':'')),s=el('summary'),r=el('div','r',p.bruto?eur(p.bruto*k):eur(parte(t))),comp=(t.pct??100)<100;
-    r.append(el('small','',p.bruto?'premio':'se juega'));s.append(el('div','n',t.n),el('div','q',[t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);
+    const d=el('details','t'+(p.bruto?' win':'')),s=el('summary'),r=el('div','tri'),comp=(t.pct??100)<100;
+    r.append(...tres(parte(t),pago(t),p.bruto*k,0));s.append(el('div','n',t.n),el('div','q',[t.pag,t.vend,comp&&'con '+(t.con||'otra parte')].filter(Boolean).join(' · ')),r);
     const c=el('div','det');
     c.append(el('strong','',p.bruto?(comp?'Premiado, vuestra parte: ':'Premiado: ')+eur(p.bruto*k)+(p.neto<p.bruto?' ('+eur(p.neto*k)+' netos)':''):todo?'Sin premio con los datos cargados':m.length?'Sin premio por ahora, faltan resultados':'Pendiente del sorteo'));
     p.o.forEach(x=>c.append(el('div','',x[0]+': '+eur(x[1]*k))));
@@ -120,9 +122,8 @@ function pinta(){
     d.open=abiertos.has(t.id);d.ontoggle=()=>d.open?abiertos.add(t.id):abiertos.delete(t.id);return d}));
   if(!T.length){const b=el('button','','Añadir números');b.type='button';b.onclick=()=>ir('anadir');$('lista').append(el('p','','Todavía no hay números. Añádelos uno a uno o pega una lista.'),b)}
   const g=sum(X),n=[];
-  if(T.length){n.push(el('div','mut','Total invertido'),el('div','big',eur(g[0])),el('p','','Se juegan '+eur(g[1])+' en '+nums(g[4])+'.'));
-    if(g[2])n.push(el('p','','Premios: '+eur(g[2])+(g[2]-g[3]>.004?' ('+eur(g[3])+' netos)':'')));
-    n.push(el('h2','','Por persona'),...K.map(k=>{const y=sum(X.filter(x=>quien(x.t)===k)),d=el('div','per'),c=el('div','c'),b=el('div','bar'),i=el('i');c.append(el('span','',k),el('span','',eur(y[0])));i.style.width=(g[0]?y[0]/g[0]*100:0)+'%';b.append(i);d.append(c,b,el('div','mut',nums(y[4])+' · juega '+eur(y[1])+(y[2]?' · premios '+eur(y[2])+(y[2]-y[3]>.004?' ('+eur(y[3])+' netos)':''):'')));return d}),el('p','mut','Cada premio se asigna a quien pagó el número.'))}
+  const bloque=(tit,y,c)=>{const d=el('div',c),h=el('div','c'),f=el('div','tri');h.append(el('span','',tit),el('span','mut',nums(y[4])));f.append(...tres(y[1],y[0],y[2],y[3]));if(!y[2])f.append(dato('Premio',todo?'Sin premio':m.length?'Por ahora, no':'Pendiente'));d.append(h,f);return d};
+  if(T.length)n.push(bloque('Total',g,'per todo'),el('h2','','Por pagador'),...K.map(k=>bloque(k,sum(X.filter(x=>quien(x.t)===k)),'per')),el('p','mut','Cada premio se suma a quien pagó el número y cuenta solo vuestra parte.'));
   else n.push(el('p','','Aquí verás lo invertido por cada persona cuando añadas números.'));
   $('tot').replaceChildren(...n);
   $('pagl').replaceChildren(...K.filter(k=>k!==SIN).map(k=>{const o=el('option');o.value=k;return o}));
