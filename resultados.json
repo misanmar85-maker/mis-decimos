@@ -3,8 +3,19 @@
   "segundo": "",
   "tercero": "",
   "cuartos": [],
-  "quintos": [],
+  "quintos": [
+    "46081"
+  ],
   "pedrea": "",
-  "revisado": "",
-  "fuentes": []
+  "revisado": "2026-12-22T08:38:31Z",
+  "fuentes": [
+    {
+      "nombre": "elDiario.es",
+      "url": "https://www.eldiario.es/loteria-de-navidad/loteria-navidad-2026-directo-ultima-hora-sorteo-gordo_133_13740467.html"
+    },
+    {
+      "nombre": "elEconomista",
+      "url": "https://eleconomista.es/actualidad/noticias/d8438/12/26/como-va-el-sorteo-de-la-loteria-de-navidad-2026-en-espana-hoy-en-directo-pedrea-el-gordo-segundo-tercero-cuartos-y-quintos-premios-del-22-de-diciembre.html"
+    }
+  ]
 }
