@@ -61,7 +61,7 @@ details.x>summary{font-weight:600;min-height:44px;padding-top:10px}textarea{min-
 <h2 style="margin-top:22px">Antes de cobrar o tirar nada</h2>
 <p>Esta app es personal y no tiene relación con Loterías y Apuestas del Estado. Usa números publicados por la prensa, que pueden llegar tarde o con errores.</p>
 <p>No tires ningún décimo sin comprobarlo en la lista oficial, en <a href="https://www.loteriasyapuestas.es">loteriasyapuestas.es</a>, o en una administración.</p>
-<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 14.</p></section>
+<p class="mut">El neto es orientativo: descuenta el 20 % de lo que pasa de 40.000 € por décimo. Versión 15.</p></section>
 </main>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-p="sorteo">Sorteo</button><button role="tab" data-p="totales">Balance</button><button role="tab" data-p="numeros">Números</button><button role="tab" data-p="anadir">Añadir</button></nav>
 <script>
@@ -88,7 +88,7 @@ const mayores=r=>[r.gordo,r.segundo,r.tercero,...(r.cuartos||[]),...(r.quintos||
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const eur=v=>v.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'}),ok=x=>/^\d{5}$/.test(x),dec=i=>+$(i).value.replace(/[%€]/g,'').trim().replace(',','.'),txt=x=>String(x).replace('.',',');
-const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=14;
+const SIN='Sin indicar',LS='decimos-navidad-2026',LP=LS+'-pedrea',VERSION=15;
 let R={},P=null,T=[],cargado=false,filtro='',ultima=VERSION;const abiertos=new Set();
 const dinero=x=>{x=x.replace(/[€\s]/g,'');return x.includes(',')?+x.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(x)?+x.replace(/\./g,''):+x};
 const parte=t=>t.imp??t.e*(t.pct??100)/100,pago=t=>t.cos??parte(t),quien=t=>t.pag||SIN;
@@ -147,7 +147,7 @@ function pinta(){
   else n.push(el('p','','Aquí verás lo invertido y lo ganado cuando añadas números.'));
   $('tot').replaceChildren(...n);
   $('pagl').replaceChildren(...K.filter(k=>k!==SIN).map(k=>{const o=el('option');o.value=k;return o}));
-  $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join('  ')],['Quintos',(R.quintos||[]).join('  ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
+  $('res').replaceChildren(...[['Gordo',R.gordo],['Segundo',R.segundo],['Tercero',R.tercero],['Cuartos',(R.cuartos||[]).join(' - ')],['Quintos',(R.quintos||[]).join(' - ')],['Pedrea',P?'1.794 números cargados':'']].map(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b||'Pendiente'));return d}));
   const f=(R.fuentes||[]).filter(x=>/^https:\/\//.test(x.url));$('fuentes').textContent=f.length?'Fuentes: ':'';f.forEach((x,i)=>{const a=el('a','',x.nombre);a.href=x.url;$('fuentes').append(i?', ':'',a)});
 }
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify(T));return true}catch{return false}};
