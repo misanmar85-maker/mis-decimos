@@ -1,5 +1,5 @@
 {
-  "gordo": "",
+  "gordo": "11076",
   "segundo": "41078",
   "tercero": "",
   "cuartos": [
@@ -16,7 +16,7 @@
     "42599"
   ],
   "pedrea": "",
-  "revisado": "2026-12-22T10:16:45Z",
+  "revisado": "2026-12-22T10:25:25Z",
   "fuentes": [
     {
       "nombre": "El Español",
@@ -25,6 +25,10 @@
     {
       "nombre": "OKdiario",
       "url": "https://okdiario.com/loteria-navidad/loteria-navidad-directo-ultima-hora-sobre-numeros-premios-que-reparten-ninos-san-ildefonso-teatro-real-21414136"
+    },
+    {
+      "nombre": "elDiario.es",
+      "url": "https://www.eldiario.es/loteria-de-navidad/loteria-navidad-2026-directo-ultima-hora-sorteo-gordo_133_13740467.html"
     }
   ]
 }
