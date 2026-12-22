@@ -6,18 +6,21 @@
   "quintos": [
     "46081",
     "80438",
-    "94529"
+    "94529",
+    "91256",
+    "09445",
+    "54028"
   ],
   "pedrea": "",
-  "revisado": "2026-12-22T08:55:09Z",
+  "revisado": "2026-12-22T09:33:35Z",
   "fuentes": [
-    {
-      "nombre": "elDiario.es",
-      "url": "https://www.eldiario.es/loteria-de-navidad/loteria-navidad-2026-directo-ultima-hora-sorteo-gordo_133_13740467.html"
-    },
     {
       "nombre": "El Español",
       "url": "https://www.elespanol.com/loterias/20261222/loteria-navidad-2026-comprobar-resultados-directo-ultima-hora-sorteo-gordo-numeros-premiados/1003744503155_10.html"
+    },
+    {
+      "nombre": "OKdiario",
+      "url": "https://okdiario.com/loteria-navidad/loteria-navidad-directo-ultima-hora-sobre-numeros-premios-que-reparten-ninos-san-ildefonso-teatro-real-21414136"
     }
   ]
 }
